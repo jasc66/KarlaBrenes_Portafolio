@@ -17,7 +17,22 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+      },
       colors: {
+        papel: "hsl(var(--papel) / <alpha-value>)",
+        bruma: "hsl(var(--bruma) / <alpha-value>)",
+        tinta: "hsl(var(--tinta) / <alpha-value>)",
+        pizarra: "hsl(var(--pizarra) / <alpha-value>)",
+        petroleo: {
+          DEFAULT: "hsl(var(--petroleo) / <alpha-value>)",
+          hondo: "hsl(var(--petroleo-hondo) / <alpha-value>)",
+        },
+        ambar: "hsl(var(--ambar) / <alpha-value>)",
+        borde: "hsl(var(--borde) / <alpha-value>)",
+        linea: "hsl(var(--linea) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

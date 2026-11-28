@@ -1,43 +1,47 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Menu } from "lucide-react"
-
-const links = [
-  { href: "#about", label: "Sobre mí" },
-  { href: "#experience", label: "Experiencia" },
-  { href: "#education", label: "Educación" },
-  { href: "#skills", label: "Habilidades" },
-  { href: "#contact", label: "Contacto" },
-]
+import { navegacion, perfil } from "@/lib/perfil"
 
 export function MobileNav() {
+  const [abierto, setAbierto] = useState(false)
+
   return (
-    <Sheet>
+    <Sheet open={abierto} onOpenChange={setAbierto}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden text-[#ddad81]">
-          <Menu className="h-5 w-5" />
-          <span className="sr-only">Toggle menu</span>
-        </Button>
+        <button
+          type="button"
+          className="inline-flex h-11 items-center gap-2 border border-tinta px-3 font-mono text-sm md:hidden"
+        >
+          <Menu className="h-4 w-4" aria-hidden="true" />
+          menú
+        </button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-[#634647]/95 border-[#ddad81]/20">
+      <SheetContent side="right" className="w-[85vw] max-w-sm border-l border-tinta bg-papel p-6">
         <SheetHeader>
-          <SheetTitle className="text-left text-[#ddad81]">Menú</SheetTitle>
+          <SheetTitle className="text-left font-mono text-sm font-normal text-pizarra">navegación</SheetTitle>
         </SheetHeader>
-        <nav className="flex flex-col space-y-4 mt-8">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-lg font-medium text-white hover:text-[#ddad81] transition-colors py-2 border-b border-[#ddad81]/20"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Principal móvil" className="mt-6">
+          <ul>
+            {navegacion.map((l) => (
+              <li key={l.href} className="border-t border-linea last:border-b">
+                <a
+                  href={l.href}
+                  onClick={() => setAbierto(false)}
+                  className="flex min-h-[52px] items-center text-xl font-medium text-tinta no-underline"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={`mailto:${perfil.correo}`} className="boton mt-8 w-full justify-center">
+            Escribirme por correo
+          </a>
         </nav>
       </SheetContent>
     </Sheet>
   )
 }
-
