@@ -2,113 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Dirección A «Registro» — ver docs/diseno/direccion.md
+  Contrastes verificados (WCAG 2.2 AA):
+  tinta/papel 14.88 · pizarra/papel 6.87 · petróleo/papel 6.76 · ámbar/papel 4.55 · borde/papel 4.35
+*/
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 222 47% 11%;
+    --papel: 80 9% 95%;        /* #F3F4F1 */
+    --bruma: 140 7% 90%;       /* #E3E7E4 */
+    --tinta: 213 30% 13%;      /* #17202B */
+    --pizarra: 214 14% 34%;    /* #4A5563 */
+    --petroleo: 183 65% 24%;   /* #155E63 */
+    --petroleo-hondo: 184 66% 17%; /* #0F4245 */
+    --ambar: 26 90% 37%;       /* #B45309 */
+    --borde: 210 7% 45%;       /* #6B737C */
+    --linea: 210 6% 58%;       /* #8C949C, solo decorativa */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    /* Alias para los componentes de shadcn/ui */
+    --background: var(--papel);
+    --foreground: var(--tinta);
+    --card: var(--papel);
+    --card-foreground: var(--tinta);
+    --popover: var(--papel);
+    --popover-foreground: var(--tinta);
+    --primary: var(--petroleo);
+    --primary-foreground: var(--papel);
+    --secondary: var(--bruma);
+    --secondary-foreground: var(--tinta);
+    --muted: var(--bruma);
+    --muted-foreground: var(--pizarra);
+    --accent: var(--bruma);
+    --accent-foreground: var(--tinta);
+    --destructive: 0 72% 42%;
+    --destructive-foreground: var(--papel);
+    --border: var(--linea);
+    --input: var(--borde);
+    --ring: var(--ambar);
+    --radius: 2px;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    --primary: 222 47% 11%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 222 47% 11%;
-
-    --radius: 1rem;
-
-    --section-bg: 0 0% 100%;
-    --icon-bg: 220 13% 95%;
-    --input-bg: 220 13% 97%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    background: linear-gradient(135deg, #634647 0%, #3c2829 100%);
-    background-attachment: fixed;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ddad81' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
-    z-index: -1;
+    --header-h: 4rem;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  body {
+    @apply bg-papel text-tinta font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: hsl(var(--petroleo)); color: hsl(var(--papel)); }
+
+  /* Foco propio de la marca, nunca tapado por el header (2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 3px solid hsl(var(--ambar));
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .sobre-oscuro :focus-visible { outline-color: hsl(var(--papel)); }
+
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 }
 
 @layer components {
-  .section-container {
-    @apply relative rounded-3xl p-8 mb-12 opacity-0 translate-y-10 transition-all duration-700 ease-out;
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.2), 0 0 8px 0 rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(8px);
+  .contenedor {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  .section-visible {
-    @apply opacity-100 translate-y-0;
+  /* Sección con columna de etiqueta + contenido */
+  .seccion {
+    @apply grid gap-6 border-t border-tinta py-14 md:grid-cols-12 md:gap-10 md:py-20;
+  }
+  .seccion-titulo {
+    @apply text-2xl font-semibold tracking-tight md:col-span-3 md:text-[1.6rem];
+  }
+  .seccion-cuerpo {
+    @apply md:col-span-9;
   }
 
-  .section-title {
-    @apply text-3xl font-bold tracking-tight mb-8 flex items-center gap-2 text-foreground;
+  .etiqueta {
+    @apply font-mono text-[0.8125rem] text-pizarra;
   }
 
-  .section-icon {
-    @apply h-12 w-12 p-3 rounded-full bg-[hsl(var(--icon-bg))] text-[#634647];
+  .enlace {
+    @apply text-petroleo underline decoration-petroleo/40 hover:decoration-petroleo hover:decoration-2;
   }
 
-  .content-card {
-    @apply bg-[hsl(var(--section-bg))] rounded-2xl shadow-lg p-6 border border-border/40;
+  .boton {
+    @apply inline-flex min-h-[44px] items-center gap-2 bg-petroleo px-5 py-2.5 font-medium text-papel transition-colors hover:bg-petroleo-hondo;
   }
 
-  .icon-circle {
-    @apply w-12 h-12 rounded-full bg-[hsl(var(--icon-bg))] flex items-center justify-center text-foreground;
+  .chip {
+    @apply inline-block border border-borde px-2 py-0.5 font-mono text-xs text-tinta;
   }
 
-  .form-input {
-    @apply w-full px-4 py-3 rounded-xl bg-[hsl(var(--input-bg))] border-transparent focus:border-[#ddad81] focus:ring-0 text-foreground placeholder:text-muted-foreground;
-  }
+  /* Tabla de registro: en móvil cada fila se apila con su etiqueta (1.4.10) */
+  .registro { @apply w-full border-collapse text-left; }
+  .registro th { @apply etiqueta pb-3 pr-6 font-normal; }
+  .registro td { @apply border-t border-linea py-5 pr-6 align-top; font-variant-numeric: tabular-nums; }
+  .registro tbody tr:last-child td { @apply border-b; }
 
-  .submit-button {
-    @apply w-full h-12 bg-[#634647] text-white rounded-xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2 font-medium;
-  }
-
-  .card-shadow {
-    @apply [--shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] [box-shadow:var(--shadow)];
+  @media (max-width: 767px) {
+    .registro thead { @apply sr-only; }
+    .registro tr { @apply block border-t border-linea py-5; }
+    .registro tbody tr:last-child { @apply border-b; }
+    .registro td { @apply block border-0 py-1 pr-0; }
+    .registro tbody tr:last-child td { @apply border-b-0; }
+    .registro td[data-campo]::before {
+      content: attr(data-campo);
+      @apply etiqueta mb-0.5 block;
+    }
   }
 }
-
