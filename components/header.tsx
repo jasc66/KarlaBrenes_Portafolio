@@ -5,7 +5,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-tinta bg-papel">
       <div className="contenedor flex h-[var(--header-h)] items-center justify-between gap-6">
-        <a href="#" className="inline-flex min-h-[44px] items-center font-mono text-sm font-medium text-tinta no-underline">
+        <a
+          href="#"
+          className="inline-flex min-h-[44px] items-center gap-3 font-mono text-sm font-medium text-tinta no-underline"
+        >
+          <img src="/marca/icono.svg" alt="" width={32} height={32} className="h-8 w-8" />
           karla.brenes
         </a>
 
